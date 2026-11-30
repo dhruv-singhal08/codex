@@ -1,0 +1,30 @@
+# Codex config for the SafeChain bridge.
+# Copy into ~/.codex/config.toml (Windows: %USERPROFILE%\.codex\config.toml).
+# The Codex CLI and the Codex VS Code extension both read this file.
+
+model = "gpt-5.5"                 # Codex model name; the bridge maps it to a SafeChain key (--model-map)
+model_provider = "safechain"
+model_reasoning_effort = "high"   # low | medium | high | xhigh; forwarded to SafeChain
+web_search = "disabled"           # hosted web search is not available through SafeChain
+
+# Keep Codex from contacting OpenAI for anything besides what you ask for. Prompts and code
+# only ever go to the model provider below; these turn off usage analytics, feedback/log
+# uploads and the update check.
+check_for_update_on_startup = false
+
+[analytics]
+enabled = false
+
+[feedback]
+enabled = false
+
+[model_providers.safechain]
+name = "SafeChain (local bridge)"
+base_url = "http://127.0.0.1:8787/v1"
+wire_api = "responses"
+# SafeChain answers in one piece (no streaming), and long reasoning can take minutes.
+stream_idle_timeout_ms = 600000
+request_max_retries = 2
+stream_max_retries = 2
+# Only if you start the bridge with SAFECHAIN_BRIDGE_TOKEN set (optional extra lock):
+# env_key = "SAFECHAIN_BRIDGE_TOKEN"
