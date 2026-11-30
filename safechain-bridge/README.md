@@ -18,7 +18,7 @@ It translates in both directions:
 - IDaaS login stays inside the SafeChain SDK, exactly as in your other SafeChain projects.
 
 Everything runs on the **work laptop**, because SafeChain is only reachable from the Amex
-network.
+network. The commands below use PowerShell line breaks (`` ` ``); on macOS (zsh) use `\` instead.
 
 ## What does not work through SafeChain
 
@@ -28,7 +28,7 @@ network.
   sends keep-alive events every 10 seconds so Codex does not time out.
 - **Reasoning summaries.** Chat APIs do not return them, so Codex shows no "thinking" text.
 
-## 1. Install (work laptop, PowerShell)
+## 1. Install (work laptop)
 
 Use a Python 3.11 or 3.12 environment that already has `safechain` from Artifactory. The
 synthetic_user_code Poetry environment works. Then, from this folder:
@@ -87,10 +87,10 @@ starting it, and set `env_key = "SAFECHAIN_BRIDGE_TOKEN"` in the Codex config.
 
 ## 4. Point Codex at it
 
-Copy [`codex-config.example.toml`](codex-config.example.toml) into
-`%USERPROFILE%\.codex\config.toml`, or merge it with what is already there. Then:
+Copy [`codex-config.example.toml`](codex-config.example.toml) into `~/.codex/config.toml`
+(Windows: `%USERPROFILE%\.codex\config.toml`), or merge it with what is already there. Then:
 
-```powershell
+```bash
 codex exec "say hello"                 # CLI check
 codex                                  # interactive
 ```
@@ -98,8 +98,8 @@ codex                                  # interactive
 The **Codex VS Code extension** reads the same `config.toml`. Restart VS Code after editing it,
 and pick the model name you mapped (for example `gpt-5.5`).
 
-The **Codex Mac app** would only work on a Mac that can reach SafeChain, with this bridge running
-on that Mac.
+The **Codex Mac app** reads the same file too, so on a Mac work laptop it uses SafeChain as long
+as the bridge is running. Restart the app after editing the config.
 
 ## Troubleshooting
 
